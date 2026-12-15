@@ -1,0 +1,510 @@
+@import "tailwindcss";
+
+/* `dark:` utilities follow the data-theme attribute set by uiStore */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------------ */
+/* Design tokens — taken from the Khamar Kunjo logo:                   */
+/* deep forest green, burnished gold, warm cream paper.                */
+/* ------------------------------------------------------------------ */
+:root,
+[data-theme="light"] {
+  --bg: #fbf8f0;
+  --bg-soft: #f5efe1;
+  --surface: #ffffff;
+  --surface2: #f7f3e8;
+  --text: #13281c;
+  --muted: #4b6253;
+  --soft: #5b7062;
+  --line: #e8e0cc;
+  --navbg: rgba(251, 248, 240, 0.86);
+  --chipbg: #e7f1ea;
+  --shadow: 0 10px 30px rgba(11, 77, 44, 0.07);
+  --shadowlg: 0 20px 44px rgba(11, 77, 44, 0.13);
+  --cardshadow: 0 24px 64px rgba(11, 77, 44, 0.12);
+  --orb1: rgba(11, 77, 44, 0.1);
+  --orb2: rgba(201, 162, 74, 0.16);
+  /* text-safe accents (>= 4.5:1 on page / surface / chip) */
+  --brand-text: #0f5f37;
+  --gold-text: #7f611c;
+  --jaggery-text: #8a3b12;
+  --danger-text: #b3261e;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #08170f;
+  --bg-soft: #08170f;
+  --surface: #0f2419;
+  --surface2: #0c1e14;
+  --text: #eef5ef;
+  --muted: #b3c8b9;
+  --soft: #93ab9b;
+  --line: rgba(255, 255, 255, 0.11);
+  --navbg: rgba(8, 23, 15, 0.86);
+  --chipbg: rgba(126, 207, 155, 0.13);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadowlg: 0 20px 44px rgba(0, 0, 0, 0.45);
+  --cardshadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  --orb1: rgba(21, 112, 67, 0.28);
+  --orb2: rgba(201, 162, 74, 0.14);
+  --brand-text: #7ecf9b;
+  --gold-text: #e6cf94;
+  --jaggery-text: #f0a06e;
+  --danger-text: #f07a76;
+  color-scheme: dark;
+}
+
+@theme inline {
+  /* theme-aware colours */
+  --color-page: var(--bg);
+  --color-page-soft: var(--bg-soft);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface2);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-chip: var(--chipbg);
+  --color-nav: var(--navbg);
+
+  /* fixed brand colours (logo) */
+  --color-forest: #0b4d2c;
+  --color-forest-deep: #06301b;
+  --color-forest-night: #041f12;
+  --color-leaf: #157043;
+  --color-leaf-light: #7ecf9b;
+  --color-gold: #c9a24a;
+  --color-gold-light: #e6cf94;
+  --color-gold-deep: #a8822f;
+  --color-gold-100: #f7eed6;
+  --color-cream: #fbf8f0;
+  --color-jaggery: #8a3b12;
+  --color-whatsapp: #1f9e55;
+  --color-danger: #c62f27;
+
+  /* text-safe variants: text-brand / text-gold / text-jaggery / text-danger */
+  --text-color-brand: var(--brand-text);
+  --text-color-gold: var(--gold-text);
+  --text-color-jaggery: var(--jaggery-text);
+  --text-color-danger: var(--danger-text);
+
+  /* Latin falls to Cormorant (matches "KHAMAR KUNJO" in the logo); Bangla to Noto Serif Bengali */
+  --font-sans: "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "Noto Serif Bengali", Georgia, serif;
+
+  --shadow-card: var(--shadow);
+  --shadow-card-lg: var(--shadowlg);
+  --shadow-pop: var(--cardshadow);
+}
+
+@keyframes kk-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes kk-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kk-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes kk-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--soft);
+    font-weight: 500;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reusable building blocks                                            */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .skip-link {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--color-forest);
+    color: #fff;
+    font-weight: 700;
+  }
+  .skip-link:focus {
+    top: 12px;
+  }
+
+  .container-site {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1240px;
+    padding-inline: 18px;
+  }
+  @media (min-width: 640px) {
+    .container-site {
+      padding-inline: 24px;
+    }
+  }
+
+  /* gradient text — green into gold, like the logo strokes */
+  .text-grad {
+    background: linear-gradient(90deg, #0f5f37, #a8822f);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  [data-theme="dark"] .text-grad,
+  .text-grad-hero {
+    background: linear-gradient(90deg, #9fe0b5, #e6cf94);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-grad-brand {
+    background-image: linear-gradient(135deg, #0b4d2c, #1a7a47);
+  }
+  .bg-grad-gold {
+    background-image: linear-gradient(135deg, #e9cd80, #c9a24a 55%, #a8822f);
+  }
+
+  /* deep-green band used at the top of pages and for CTA strips */
+  .hero-band {
+    position: relative;
+    overflow: hidden;
+    background-color: #06301b;
+    color: #fff;
+  }
+  .hero-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(600px 380px at 85% 8%, rgba(201, 162, 74, 0.26), transparent 65%),
+      radial-gradient(560px 380px at 8% 95%, rgba(26, 122, 71, 0.45), transparent 65%);
+  }
+  .orb-backdrop {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(640px 420px at 12% 0%, var(--orb1), transparent 65%),
+      radial-gradient(560px 400px at 90% 30%, var(--orb2), transparent 65%);
+  }
+
+  /* thin gold divider with a leaf in the middle (from the cover photo) */
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  }
+
+  /* buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 999px;
+    border: 0;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      transform 0.25s,
+      box-shadow 0.25s,
+      background-color 0.25s,
+      border-color 0.25s,
+      color 0.25s;
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    transform: none !important;
+  }
+  .btn-primary {
+    background-image: linear-gradient(135deg, #0b4d2c, #1a7a47);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(11, 77, 44, 0.28);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(11, 77, 44, 0.4);
+  }
+  .btn-gold {
+    background-image: linear-gradient(135deg, #e9cd80, #c9a24a 55%, #a8822f);
+    color: #2b1f04;
+    box-shadow: 0 10px 28px rgba(168, 130, 47, 0.35);
+  }
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(168, 130, 47, 0.5);
+  }
+  .btn-whatsapp {
+    background: #1f9e55;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(31, 158, 85, 0.3);
+  }
+  .btn-whatsapp:hover {
+    background: #188a49;
+    transform: translateY(-2px);
+  }
+  .btn-outline {
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .btn-outline:hover {
+    border-color: var(--color-leaf);
+    color: var(--brand-text);
+  }
+  .btn-ghost-light {
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+  }
+  .btn-ghost-light:hover {
+    border-color: var(--color-gold-light);
+    color: var(--color-gold-light);
+  }
+
+  .icon-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex: none;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .icon-btn:hover {
+    border-color: var(--color-leaf);
+    color: var(--brand-text);
+  }
+
+  /* cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+  }
+  .card-hover {
+    transition:
+      transform 0.3s,
+      box-shadow 0.3s;
+  }
+  .card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadowlg);
+  }
+
+  /* section eyebrow chip */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: max-content;
+    max-width: 100%;
+    padding: 7px 15px;
+    border-radius: 999px;
+    background: var(--chipbg);
+    color: var(--brand-text);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .eyebrow-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: max-content;
+    max-width: 100%;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(230, 207, 148, 0.35);
+    backdrop-filter: blur(8px);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #f3e6c2;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* form controls */
+  .field {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 15px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: var(--surface2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    outline: none;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .field:focus {
+    border-color: var(--color-leaf);
+    box-shadow: 0 0 0 3px rgba(21, 112, 67, 0.16);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+  .field-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* filter chip (category toggles) */
+  .filter-chip {
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-chip:hover {
+    border-color: var(--color-leaf);
+    color: var(--brand-text);
+  }
+  .filter-chip[data-active="true"] {
+    border-color: transparent;
+    background-image: linear-gradient(135deg, #0b4d2c, #1a7a47);
+    color: #fff;
+  }
+
+  /* variant selector (weight options) */
+  .option-chip {
+    padding: 9px 16px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .option-chip:hover {
+    border-color: var(--color-leaf);
+  }
+  .option-chip[aria-pressed="true"] {
+    border-color: var(--color-leaf);
+    background: var(--chipbg);
+    color: var(--brand-text);
+  }
+
+  .animate-fade-up {
+    animation: kk-fade-up 0.5s ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
